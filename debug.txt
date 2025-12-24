@@ -1,0 +1,27 @@
+Array
+(
+    [0] => Array
+        (
+            [id] => 334
+            [status] => NO
+        )
+
+    [1] => Array
+        (
+            [id] => 333
+            [status] => NO
+        )
+
+    [2] => Array
+        (
+            [id] => 332
+            [status] => YES
+        )
+
+    [3] => Array
+        (
+            [id] => 330
+            [status] => NONE
+        )
+
+)
