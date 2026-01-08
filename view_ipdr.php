@@ -1,7 +1,8 @@
 <?php
 session_start();
 include "config.php";
-$currentDate = date("d/m/Y");
+$currentDate = "__/" . date("m/Y");
+//$currentDate = date("d/m/Y");
 if (!isset($_SESSION['user'])) {
     echo '<script>window.location.href = "index.php";</script>';
     exit();
@@ -135,6 +136,9 @@ if ($print === 'true') {
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="images/favicon.ico" sizes="32x32" type="image/x-icon">
     <title><?php echo strtoupper($platform); ?></title>
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
     <link rel="stylesheet" href="css/styles.css"> <!-- External CSS file -->

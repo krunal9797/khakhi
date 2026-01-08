@@ -109,7 +109,7 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
 
 
         <div class="row">
-            <form method="POST" action="kyc_update.php" enctype="multipart/form-data">
+            <form method="POST" action="update_kyc_api.php" enctype="multipart/form-data">
                 <input type="hidden" name="kycid" value="<?= $kycid ?>">
 
                 <div class="text-end mb-3">
@@ -222,8 +222,8 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
                                 <div id="bank-form">
                                     <div class="mb-3">
                                         <label class="form-label">Select Bank</label>
-                                        <select class="form-control" id="bank_id">
-                                            <option value="">-- Select Bank --</option>
+                                        <select class="form-control" id="bank_id" name="bank_id">
+                                            <option value=""></option> <!-- Empty option for placeholder -->
                                             <?php while ($row = mysqli_fetch_assoc($resultBank)) { ?>
                                             <option value="<?php echo $row['id']; ?>"
                                                 data-name="<?php echo htmlspecialchars($row['b_name']); ?>">
@@ -232,6 +232,7 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
                                             <?php } ?>
                                         </select>
                                     </div>
+
 
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
@@ -338,6 +339,19 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
     //$('#bank-table').DataTable();
     </script>
     <!-- Google analytics script-->
+
+    <script>
+    $(document).ready(function() {
+        $('#bank_id').select2({
+            placeholder: "-- Select Bank --",
+            allowClear: true,
+            width: '100%',
+            // Dropdown height limit
+            dropdownCssClass: "custom-dropdown"
+        });
+    });
+    </script>
+
     <script>
     $(document).ready(function() {
         $('#atf_id').select2({

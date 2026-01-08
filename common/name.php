@@ -13,7 +13,6 @@ $user = $_SESSION['user'];
 //echo "Email: " . htmlspecialchars($user['email'] ?? '') . "<br>";
 //echo "Phone: " . htmlspecialchars($user['phone'] ?? '') . "<br>";
 
-
 ?>
 
 

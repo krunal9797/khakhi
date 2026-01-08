@@ -8,7 +8,7 @@ if (isset($_POST['id']) && isset($_POST['remarks'])) {
     $query = "UPDATE kyc SET remarks='$remarks' WHERE id=$id";
     if (mysqli_query($con, $query)) {
         // Redirect back to KYC page
-        header("Location: kycform.php?msg=Remarks+Updated");
+        header("Location: kyc_form.php?msg=Remarks+Updated");
         exit();
     } else {
         echo "Error: " . mysqli_error($con);

@@ -3,8 +3,7 @@ include "config.php";
 
 // Redirect if user is not logged in
 if (!isset($_SESSION['user'])) {
-                        echo '<script>window.location.href = "index.php";</script>';
-
+    echo '<script>window.location.href = "index.php";</script>';
     exit();
 }
 

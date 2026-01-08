@@ -69,6 +69,9 @@ switch (strtolower($platform)) {
     case 'google':
         $platform_gujarati = 'ગૂગલ';
         break;
+    case 'telegram':
+        $platform_gujarati = 'ટેલેગ્રામ';
+        break;
     default:
         $platform_gujarati = strtoupper($platform);
         break;

@@ -72,7 +72,7 @@ $resultKyc = mysqli_query($con, $kycQuery);
             <ul class="app-breadcrumb breadcrumb side">
                 <li class="breadcrumb-item"><i class="bi bi-house-door fs-6"></i></li>
                 <li class="breadcrumb-item">Bank</li>
-                <li class="breadcrumb-item active"><a href="kycform.php">KYC</a></li>
+                <li class="breadcrumb-item active"><a href="kyc_form.php">KYC</a></li>
             </ul>
         </div>
 
@@ -91,7 +91,7 @@ $resultKyc = mysqli_query($con, $kycQuery);
             </p>
             <p class="mb-10"> &nbsp;&nbsp;</p>
             <p class="mb-10">
-                <a href="add_kyc.php" class="btn btn-primary icon-btn">
+                <a href="add_kyc_form.php" class="btn btn-primary icon-btn">
                     <i class="bi bi-plus-square me-2"></i>Add KYC
                 </a>
             </p>
@@ -176,7 +176,7 @@ if(mysqli_num_rows($BankQuery) > 0){
 
                                         <td>
                                             <!-- Hidden POST form -->
-                                            <form action="updatekyc.php" method="POST" style="display:inline;">
+                                            <form action="kyc_form_update.php" method="POST" style="display:inline;">
                                                 <input type="hidden" name="kycid"
                                                     value="<?= htmlspecialchars($row['id']) ?>">
                                                 <input type="hidden" name="print" value="true">

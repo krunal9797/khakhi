@@ -1,7 +1,8 @@
 <?php
 session_start();
 include "config.php";
-$currentDate = date("d/m/Y");
+$currentDate = "__/" . date("m/Y");
+//$currentDate = date("d/m/Y");
 if (!isset($_SESSION['user'])) {
     echo '<script>window.location.href = "index.php";</script>';
     exit();
@@ -62,6 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['domain_id'])) {
         $atf = $cpRow['atf'];
         $status = $cpRow['status'];
         $time_stamp = $cpRow['time_stamp'];
+        $IPC = $cpRow['ipc'];
     }
 
 
@@ -146,6 +148,9 @@ if ($print === 'true') {
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="images/favicon.ico" sizes="32x32" type="image/x-icon">
     <title><?php echo strtoupper($platform); ?></title>
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
     <link rel="stylesheet" href="css/styles.css"> <!-- External CSS file -->
@@ -252,12 +257,19 @@ if ($print === 'true') {
         </div>
 
         <div class="instruction-block">
-            <p>
-                In accordance with the provisions of <b>BNS Section 318(4)</b> and <b>Section 66(B) of the Information
-                    Technology Act, 2008</b>,
-                I hereby request access to the following information related to the listed <b> <?= ucfirst($platform) ?>
-                    account(s):</b>
-            </p>
+            <?php if ($atf == 2 && !empty($IPC)) { ?>
+                <p>
+                    In accordance with the provisions of <b><?php echo htmlspecialchars($IPC); ?></b>,
+                    I hereby request access to the following information related to the listed
+                    <b><?= ucfirst($platform) ?> account(s):</b>
+                </p>
+            <?php } else { ?>
+                <p>
+                    I hereby request access to the following information related to the listed
+                    <b><?= ucfirst($platform) ?> account(s):</b>
+                </p>
+            <?php } ?>
+
             <ol>
                 <li>Domain registration and ownership details (Name, Email, Contact No., etc.)</li>
                 <li>Hosting service provider and server/IP history</li>
@@ -269,8 +281,11 @@ if ($print === 'true') {
             </ol>
 
             <p>
-                Kindly treat this matter as urgent and confidential, as it relates to an active criminal
-                investigation.<br>
+                Kindly treat this matter as <b>urgent and confidential</b>, as it relates to an active criminal
+                investigation.
+                The information may kindly be shared through the official email at
+                <b><?php echo $pEmail; ?></b>.
+                <br>
                 <b>Thanking you,</b>
             </p>
 

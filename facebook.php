@@ -54,7 +54,7 @@ $resultFacebook = mysqli_query($con, $facebookQuery);
                         class="app-menu__icon bi bi-laptop"></i><span class="app-menu__label">Bank</span><i
                         class="treeview-indicator bi bi-chevron-right"></i></a>
                 <ul class="treeview-menu">
-                    <li><a class="treeview-item" href="kycform.php"><i class="icon bi bi-circle-fill"></i>KYC</a>
+                    <li><a class="treeview-item" href="kyc_form.php"><i class="icon bi bi-circle-fill"></i>KYC</a>
                     </li>
                     <li><a class="treeview-item" href="lien_amount.php"><i class="icon bi bi-circle-fill"></i> LIAN
                             AMOUNT</a></li>
@@ -127,13 +127,13 @@ $resultFacebook = mysqli_query($con, $facebookQuery);
                                 </thead>
                                 <tbody>
                                     <?php if (mysqli_num_rows($resultFacebook) > 0): ?>
-                                    <?php while($row = mysqli_fetch_assoc($resultFacebook)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['id']) ?></td>
-                                        <td><?= htmlspecialchars($row['ack_no']) ?></td>
+                                        <?php while ($row = mysqli_fetch_assoc($resultFacebook)): ?>
+                                            <tr>
+                                                <td><?= htmlspecialchars($row['id']) ?></td>
+                                                <td><?= htmlspecialchars($row['ack_no']) ?></td>
 
-                                        <td>
-                                            <?php
+                                                <td>
+                                                    <?php
                                                     $fb_ids = json_decode($row['facebook_id'], true);
                                                     if (is_array($fb_ids)) {
                                                         // Escape each id and join with comma + <br> tag
@@ -142,23 +142,23 @@ $resultFacebook = mysqli_query($con, $facebookQuery);
                                                         echo htmlspecialchars($row['facebook_id']);
                                                     }
                                                     ?>
-                                        </td>
+                                                </td>
 
-                                        <td>
-                                            <form id="viewForm<?= $row['id'] ?>" method="post"
-                                                action="view_facebook.php" style="display:inline;">
-                                                <input type="hidden" name="facebook_id"
-                                                    value="<?= htmlspecialchars($row['id']) ?>">
-                                                <input type="hidden" name="print" value="true">
-                                                <a href="#"
-                                                    onclick="document.getElementById('viewForm<?= $row['id'] ?>').submit();"
-                                                    class="btn btn-primary">
-                                                    View
-                                                </a>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
+                                                <td>
+                                                    <form id="viewForm<?= $row['id'] ?>" method="post"
+                                                        action="view_facebook.php" style="display:inline;">
+                                                        <input type="hidden" name="facebook_id"
+                                                            value="<?= htmlspecialchars($row['id']) ?>">
+                                                        <input type="hidden" name="print" value="true">
+                                                        <a href="#"
+                                                            onclick="document.getElementById('viewForm<?= $row['id'] ?>').submit();"
+                                                            class="btn btn-primary">
+                                                            View
+                                                        </a>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        <?php endwhile; ?>
                                     <?php else: ?>
                                     <?php endif; ?>
                                 </tbody>
@@ -182,14 +182,14 @@ $resultFacebook = mysqli_query($con, $facebookQuery);
     <script type="text/javascript" src="js/plugins/jquery.dataTables.min.js"></script>
     <script type="text/javascript" src="js/plugins/dataTables.bootstrap.min.js"></script>
     <script type="text/javascript">
-    $('#sampleTable').DataTable();
+        $('#sampleTable').DataTable();
     </script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 
     <script>
-    function openKycPage() {
-        window.location.href = "kycform.php"; // 👈 change this to your target URL
-    }
+        function openKycPage() {
+            window.location.href = "kyc_form.php"; // 👈 change this to your target URL
+        }
     </script>
 
 </body>

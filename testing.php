@@ -4,7 +4,7 @@ include "config.php";
 
 // Redirect if user is not logged in
 if (!isset($_SESSION['user'])) {
-                        echo '<script>window.location.href = "index.php";</script>';
+    echo '<script>window.location.href = "index.php";</script>';
     exit();
 }
 
@@ -56,7 +56,7 @@ $resultKyc = mysqli_query($con, $kycQuery);
                         class="app-menu__icon bi bi-laptop"></i><span class="app-menu__label">Bank</span><i
                         class="treeview-indicator bi bi-chevron-right"></i></a>
                 <ul class="treeview-menu">
-                    <li><a class="treeview-item" href="kycform.php"><i class="icon bi bi-circle-fill"></i>KYC</a> </li>
+                    <li><a class="treeview-item" href="kyc_form.php"><i class="icon bi bi-circle-fill"></i>KYC</a> </li>
                     <li><a class="treeview-item" href="lien_amount.php"><i class="icon bi bi-circle-fill"></i>
                             LIAN AMOUNT</a></li>
                     <li><a class="treeview-item" href=""><i class="icon bi bi-circle-fill"></i> BOND</a> </li>
@@ -76,7 +76,7 @@ $resultKyc = mysqli_query($con, $kycQuery);
         <div class="app-title">
             <div>
                 <h1><i class="bi bi-table"></i> Data Table</h1>
-                
+
             </div>
             <ul class="app-breadcrumb breadcrumb side">
                 <li class="breadcrumb-item"><i class="bi bi-house-door fs-6"></i></li>
@@ -119,14 +119,14 @@ $resultKyc = mysqli_query($con, $kycQuery);
                                 </thead>
                                 <tbody>
                                     <?php if (mysqli_num_rows($resultKyc) > 0): ?>
-                                    <?php while($row = mysqli_fetch_assoc($resultKyc)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['id']) ?></td>
-                                        <td><?= htmlspecialchars($row['acknowledgement_no']) ?></td>
-                                        <td><?= htmlspecialchars($row['complainant_name']) ?></td>
-                                        <td>
-                                            <?php
-                                                    $id = (int)$row['policestation_id'];
+                                        <?php while ($row = mysqli_fetch_assoc($resultKyc)): ?>
+                                            <tr>
+                                                <td><?= htmlspecialchars($row['id']) ?></td>
+                                                <td><?= htmlspecialchars($row['acknowledgement_no']) ?></td>
+                                                <td><?= htmlspecialchars($row['complainant_name']) ?></td>
+                                                <td>
+                                                    <?php
+                                                    $id = (int) $row['policestation_id'];
                                                     $result0 = $con->query("SELECT * FROM `policestation` WHERE id = $id");
                                                     if ($result0 && $result0->num_rows > 0) {
                                                         $data = $result0->fetch_assoc();
@@ -135,10 +135,10 @@ $resultKyc = mysqli_query($con, $kycQuery);
                                                         echo "Name not found";
                                                     }
                                                     ?>
-                                        </td>
-                                        <td>
-                                            <?php
-                                                    $id = (int)$row['police_id'];
+                                                </td>
+                                                <td>
+                                                    <?php
+                                                    $id = (int) $row['police_id'];
                                                     $result0 = $con->query("SELECT * FROM `police` WHERE id = $id");
                                                     if ($result0 && $result0->num_rows > 0) {
                                                         $data = $result0->fetch_assoc();
@@ -147,9 +147,9 @@ $resultKyc = mysqli_query($con, $kycQuery);
                                                         echo "Name not found";
                                                     }
                                                     ?>
-                                        <td>
-                                            <?php
-                                                    $id = (int)$row['subject_id'];
+                                                <td>
+                                                    <?php
+                                                    $id = (int) $row['subject_id'];
                                                     $result0 = $con->query("SELECT * FROM `subject` WHERE id = $id");
                                                     if ($result0 && $result0->num_rows > 0) {
                                                         $data = $result0->fetch_assoc();
@@ -158,9 +158,9 @@ $resultKyc = mysqli_query($con, $kycQuery);
                                                         echo "Name not found";
                                                     }
                                                     ?>
-                                        <td>
-                                            <?php
-                                                    $id = (int)$row['notice_id'];
+                                                <td>
+                                                    <?php
+                                                    $id = (int) $row['notice_id'];
                                                     $result0 = $con->query("SELECT * FROM `notice` WHERE id = $id");
                                                     if ($result0 && $result0->num_rows > 0) {
                                                         $data = $result0->fetch_assoc();
@@ -169,18 +169,18 @@ $resultKyc = mysqli_query($con, $kycQuery);
                                                         echo "Name not found";
                                                     }
                                                     ?>
-                                        </td>
-                                        <td>
-                                            <a href="viewkyc.php?kycid=<?= urlencode($row['id']) ?>">
-                                                <button type="button" class="btn btn-primary btn-sm">View</button>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
+                                                </td>
+                                                <td>
+                                                    <a href="viewkyc.php?kycid=<?= urlencode($row['id']) ?>">
+                                                        <button type="button" class="btn btn-primary btn-sm">View</button>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <?php endwhile; ?>
                                     <?php else: ?>
-                                    <tr>
-                                        <td colspan="8" class="text-center">No users found</td>
-                                    </tr>
+                                        <tr>
+                                            <td colspan="8" class="text-center">No users found</td>
+                                        </tr>
                                     <?php endif; ?>
 
                                 </tbody>
@@ -208,10 +208,10 @@ $resultKyc = mysqli_query($con, $kycQuery);
                                     <label class="form-label">Select Police ID</label>
                                     <select class="form-control" name="pid" required>
                                         <option value="">-- Select Police Station ID --</option>
-                                        <?php while($row = $policeresult->fetch_assoc()): ?>
-                                        <option value="<?= $row['id'] ?>">
-                                            <?= $row['p_name'] ?>
-                                        </option>
+                                        <?php while ($row = $policeresult->fetch_assoc()): ?>
+                                            <option value="<?= $row['id'] ?>">
+                                                <?= $row['p_name'] ?>
+                                            </option>
                                         <?php endwhile; ?>
                                     </select>
                                 </div>
@@ -253,29 +253,29 @@ $resultKyc = mysqli_query($con, $kycQuery);
     <script type="text/javascript" src="js/plugins/jquery.dataTables.min.js"></script>
     <script type="text/javascript" src="js/plugins/dataTables.bootstrap.min.js"></script>
     <script type="text/javascript">
-    $('#sampleTable').DataTable();
+        $('#sampleTable').DataTable();
     </script>
 
     <script>
-    function openUpdateModal(id, pid, name, email, password) {
-        document.getElementById('updateId').value = id;
-        document.getElementById('updatePid').value = pid;
-        document.getElementById('updateName').value = name;
-        document.getElementById('updateEmail').value = email;
-        //document.getElementById('updatePassword').value = "";
+        function openUpdateModal(id, pid, name, email, password) {
+            document.getElementById('updateId').value = id;
+            document.getElementById('updatePid').value = pid;
+            document.getElementById('updateName').value = name;
+            document.getElementById('updateEmail').value = email;
+            //document.getElementById('updatePassword').value = "";
 
-        var modal = new bootstrap.Modal(document.getElementById('updateModal'));
-        modal.show();
-    }
+            var modal = new bootstrap.Modal(document.getElementById('updateModal'));
+            modal.show();
+        }
 
 
-    function openDeleteModal(id, name, email, password) {
-        document.getElementById('deleteId').value = id;
-        document.getElementById('deleteUserName').textContent = name;
+        function openDeleteModal(id, name, email, password) {
+            document.getElementById('deleteId').value = id;
+            document.getElementById('deleteUserName').textContent = name;
 
-        var modal = new bootstrap.Modal(document.getElementById('deleteModal'));
-        modal.show();
-    }
+            var modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
     </script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
 

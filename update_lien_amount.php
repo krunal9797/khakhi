@@ -215,8 +215,8 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
                             <div id="bank-form">
                                 <div class="mb-3">
                                     <label class="form-label">Select Bank</label>
-                                    <select class="form-control" id="bank_id">
-                                        <option value="">-- Select Bank --</option>
+                                    <select class="form-control" id="bank_id" name="bank_id">
+                                        <option value=""></option> <!-- Empty option for placeholder -->
                                         <?php while ($row = mysqli_fetch_assoc($resultBank)) { ?>
                                         <option value="<?php echo $row['id']; ?>"
                                             data-name="<?php echo htmlspecialchars($row['b_name']); ?>">
@@ -225,6 +225,7 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
                                         <?php } ?>
                                     </select>
                                 </div>
+
 
 
 
@@ -355,6 +356,18 @@ $resultBankAccounts = mysqli_query($con, $bankAccountQuery);
     </script>
     <!-- Google analytics script-->
 
+
+    <script>
+    $(document).ready(function() {
+        $('#bank_id').select2({
+            placeholder: "-- Select Bank --",
+            allowClear: true,
+            width: '100%',
+            // Dropdown height limit
+            dropdownCssClass: "custom-dropdown"
+        });
+    });
+    </script>
     <script>
     $(document).ready(function() {
         $('#atf_id').select2({

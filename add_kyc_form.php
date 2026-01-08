@@ -88,15 +88,18 @@ $resultBank = mysqli_query($con, $bankQuery);
             <ul class="app-breadcrumb breadcrumb side">
                 <li class="breadcrumb-item"><i class="bi bi-house-door fs-6"></i></li>
                 <li class="breadcrumb-item">Bank</li>
-                <li class="breadcrumb-item active"><a href="add_kyc.php">KYC</a></li>
+                <li class="breadcrumb-item active"><a href="add_kyc_form.php">KYC</a></li>
             </ul>
         </div>
 
 
         <div class="row">
-            <form method="POST" action="kyc.php" enctype="multipart/form-data">
+            <form method="POST" action="add_kyc_api.php" enctype="multipart/form-data">
                 <div class="text-end mb-3">
-                    <button type="submit" class="btn btn-success">Submit KYC</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-save me-2"></i>Submit KYC
+                    </button>
+
                 </div>
 
                 <div class="row">
@@ -180,8 +183,8 @@ $resultBank = mysqli_query($con, $bankQuery);
                                 <div id="bank-form">
                                     <div class="mb-3">
                                         <label class="form-label">Select Bank</label>
-                                        <select class="form-control" id="bank_id">
-                                            <option value="">-- Select Bank --</option>
+                                        <select class="form-control" id="bank_id" name="bank_id">
+                                            <option value=""></option> <!-- Empty option for placeholder -->
                                             <?php while ($row = mysqli_fetch_assoc($resultBank)) { ?>
                                                 <option value="<?php echo $row['id']; ?>"
                                                     data-name="<?php echo htmlspecialchars($row['b_name']); ?>">
@@ -190,6 +193,7 @@ $resultBank = mysqli_query($con, $bankQuery);
                                             <?php } ?>
                                         </select>
                                     </div>
+
 
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
@@ -272,6 +276,18 @@ $resultBank = mysqli_query($con, $bankQuery);
         //$('#bank-table').DataTable();
     </script>
     <!-- Google analytics script-->
+
+    <script>
+        $(document).ready(function () {
+            $('#bank_id').select2({
+                placeholder: "-- Select Bank --",
+                allowClear: true,
+                width: '100%',
+                // Dropdown height limit
+                dropdownCssClass: "custom-dropdown"
+            });
+        });
+    </script>
     <script>
         $(document).ready(function () {
             $('#atf_id').select2({

@@ -6,8 +6,8 @@ if (!isset($_SESSION['user'])) {
     echo '<script>window.location.href = "index.php";</script>';
     exit();
 }
-
-$currentDate = date("d/m/Y");
+$currentDate = "__/" . date("m/Y");
+//$currentDate = date("d/m/Y");
 $acknowledgement_no = "";
 $complainantName = "";
 $policeStationName = "";
@@ -68,6 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['record_id'])) {
             $atf = $cpRow['atf'];
             $status = $cpRow['status'];
             $time_stamp = $cpRow['time_stamp'];
+            $IPC = $cpRow['ipc'];
 
         }
 
@@ -152,63 +153,66 @@ if ($print === 'true') {
     $startDateTime = $item['start_date_time'];
     $endDateTime = $item['end_date_time'];
     ?>
-<!DOCTYPE html>
-<html>
+    <!DOCTYPE html>
+    <html>
 
-<head>
-    <meta charset="UTF-8">
-    <title>BANK-CCTV</title>
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" href="css/styles.css"> <!-- External CSS file -->
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="images/favicon.ico" sizes="32x32" type="image/x-icon">
+        <title>BANK-CCTV</title>
+        <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+        <link rel="stylesheet" href="css/styles.css"> <!-- External CSS file -->
+    </head>
 
-<body>
+    <body>
 
-    <div class="a4-container">
-        <!-- Header -->
-        <div class="header-container">
-            <img src="images/gp_logo.png" class="logo-left" alt="Police Logo">
-            <div class="header-text">
-                <h2><?php echo $policeStationName ?></h2>
-                <p><?php echo htmlspecialchars($pAddress); ?></p>
-                <p>Tel. no. <?php echo $pLandLine ?></p>
-                <p class="email">E-mail ID: <?php echo $pEmail; ?></p>
+        <div class="a4-container">
+            <!-- Header -->
+            <div class="header-container">
+                <img src="images/gp_logo.png" class="logo-left" alt="Police Logo">
+                <div class="header-text">
+                    <h2><?php echo $policeStationName ?></h2>
+                    <p><?php echo htmlspecialchars($pAddress); ?></p>
+                    <p>Tel. no. <?php echo $pLandLine ?></p>
+                    <p class="email">E-mail ID: <?php echo $pEmail; ?></p>
+                </div>
+                <img src="images/azadi.png" class="logo-right" alt="Azadi Ka Amrit Mahotsav">
             </div>
-            <img src="images/azadi.png" class="logo-right" alt="Azadi Ka Amrit Mahotsav">
-        </div>
 
-        <!-- Title -->
-        <div class="section-title">
-            <?php echo strtoupper($noticeName); ?>
-        </div>
+            <!-- Title -->
+            <div class="section-title">
+                <?php echo strtoupper($noticeName); ?>
+            </div>
 
-        <!-- Outward block right aligned -->
-        <div class="outward-details">
-            <div class="outward-box">
+            <!-- Outward block right aligned -->
+            <div class="outward-details">
+                <div class="outward-box">
+                    <b>
+                        Outward number _________/2025,<br>
+                        Date-<?php echo $currentDate; ?>
+                    </b>
+                </div>
+            </div>
+
+            <!-- Recipient Info -->
+            <div class="to-box">
                 <b>
-                    Outward number _________/2025,<br>
-                    Date-<?php echo $currentDate; ?>
+                    To,<br>
+                    Nodal officer/The Manager<br>
+                    <?php echo $bankName; ?>
                 </b>
             </div>
-        </div>
-
-        <!-- Recipient Info -->
-        <div class="to-box">
-            <b>
-                To,<br>
-                Nodal officer/The Manager<br>
-                <?php echo $bankName; ?>
-            </b>
-        </div>
 
 
-        <center style="margin-top: 5px;">
-            <table>
-                <tr>
-                    <td><strong>Subject:</strong> <?php echo $subjectName . " " . $atmID; ?></td>
-                </tr>
-                <tr>
-                    <td><strong>Reference:</strong> <?php
+            <center style="margin-top: 5px;">
+                <table>
+                    <tr>
+                        <td><strong>Subject:</strong> <?php echo $subjectName . " " . $atmID; ?></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reference:</strong> <?php
                         $typeLabel = '';
 
                         if ($type == 0) {
@@ -219,24 +223,24 @@ if ($print === 'true') {
                             $typeLabel = 'FIR Number';
                         }
                         ?>
-                        <b><?php echo $typeLabel; ?> :
-                            <strong><?php echo $acknowledgement_no; ?></strong>
-                    </td>
-                </tr>
-            </table>
-        </center>
+                            <b><?php echo $typeLabel; ?> :
+                                <strong><?php echo $acknowledgement_no; ?></strong>
+                        </td>
+                    </tr>
+                </table>
+            </center>
 
 
-        <div class="letter-body">
-            <p>Dear Sir/Madam,</p>
-            <p>
-                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                I, <b><?php echo strtoupper($policeName); ?></b>,
-                <b><?php echo strtoupper($policeDesignation); ?></b> at
-                <b><?php echo $policeStationName; ?></b>,
-                am currently investigating a case registered under
+            <div class="letter-body">
+                <p>Dear Sir/Madam,</p>
+                <p>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    I, <b><?php echo strtoupper($policeName); ?></b>,
+                    <b><?php echo strtoupper($policeDesignation); ?></b> at
+                    <b><?php echo $policeStationName; ?></b>,
+                    am currently investigating a case registered under
 
-                <?php
+                    <?php
                     $typeLabel = '';
 
                     if ($type == 0) {
@@ -247,63 +251,77 @@ if ($print === 'true') {
                         $typeLabel = 'FIR Number';
                     }
                     ?>
-                <b><?php echo $typeLabel; ?> : <?php echo $acknowledgement_no; ?></b>,
-                lodged by the complainant <b><?php echo strtoupper($complainantName); ?></b>.
-                The case pertains to a fraudulent financial transaction involving suspicious activity at one of your
-                bank’s ATMs.
-            </p>
-            <p>
-                As part of our investigation into this cyber fraud case under <b>BNS 2023 Section 318(4)</b> and
-                <b>Section 66(D) of the Information Technology Act, 2008</b>, we request you to kindly provide the
-                <b>CCTV footage of ATM ID: <?php echo $atmID; ?></b> for the relevant date and time linked to the
-                transaction in
-                question.
-            </p>
-            <p>
-                This request is made under the powers conferred upon us under <b>BNSS 2023 Section 94</b> for the
-                purpose of gathering crucial evidence.
-            </p>
+                    <b><?php echo $typeLabel; ?> : <?php echo $acknowledgement_no; ?></b>,
+                    lodged by the complainant <b><?php echo strtoupper($complainantName); ?></b>.
+                    The case pertains to a fraudulent financial transaction involving suspicious activity at one of your
+                    bank’s ATMs.
+                </p>
+                <?php if ($atf == 2 && !empty($IPC)) { ?>
+                    <p>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        As part of our investigation into this cyber fraud case Under
+                        <b><?php echo htmlspecialchars($IPC); ?></b>, we request you to kindly provide the
+                        <b>CCTV footage of ATM ID: <?php echo $atmID; ?></b> for the relevant date and time linked to the
+                        transaction in
+                        question.
+                    </p>
+                <?php } else { ?>
+                    <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        As part of our investigation into this cyber fraud case, we request you to kindly provide the
+                        <b>CCTV footage of ATM ID: <?php echo $atmID; ?></b> for the relevant date and time linked to the
+                        transaction in
+                        question.
+                    </p>
+                <?php } ?>
+
+                <p>
+                    This request is made under the powers conferred upon us under <b>BNSS 2023 Section 94</b> for the
+                    purpose of gathering crucial evidence.
+                </p>
 
 
-            <p>Kindly provide:</p>
-            <ol>
-                <li>
-                    CCTV footage of ATM ID: <b><?php echo $atmID; ?></b> for the period,
-                    from <b><?php echo $startDateTime; ?></b> to <b><?php echo $endDateTime ?></b>
-                </li>
-                <li>
-                    Exact date and time details of any related transactions, if available.
-                </li>
-                <li>
-                    Any additional logs or relevant ATM activity reports for verification.
-                </li>
-            </ol>
-            <p>
-                Your cooperation in this matter will assist us in proceeding further with the investigation and
-                identifying the accused involved.
-            </p>
-            <p>Thanking you in panticipation.</p>
+                <p>Kindly provide:</p>
+                <ol>
+                    <li>
+                        CCTV footage of ATM ID: <b><?php echo $atmID; ?></b> for the period,
+                        from <b><?php echo $startDateTime; ?></b> to <b><?php echo $endDateTime ?></b>
+                    </li>
+                    <li>
+                        Exact date and time details of any related transactions, if available.
+                    </li>
+                    <li>
+                        Any additional logs or relevant ATM activity reports for verification.
+                    </li>
+                </ol>
+                <p>
+                    Your cooperation in this matter will assist us in proceeding further with the investigation and
+                    identifying the accused involved. The information may kindly be shared through the official email at
+                    <b><?php echo $pEmail; ?></b>.
+                </p>
 
-        </div>
+                <p><b>Thanking you in anticipation.</b></p>
 
-        <!-- Signature Wrapper -->
-        <div class="signature-container">
-            <div class="signature-block">
-                <b>
-                    (<?php echo strtoupper($policeName); ?>)<br>
-                    <?php echo strtoupper($policeDesignation); ?><br>
-                    <?php echo strtoupper($policeStationName); ?><br>
-                    <?php echo strtoupper($pAddress); ?><br>
-                    <?php echo strtoupper($policeNumber); ?>
-                </b>
+
             </div>
 
+            <!-- Signature Wrapper -->
+            <div class="signature-container">
+                <div class="signature-block">
+                    <b>
+                        (<?php echo strtoupper($policeName); ?>)<br>
+                        <?php echo strtoupper($policeDesignation); ?><br>
+                        <?php echo strtoupper($policeStationName); ?><br>
+                        <?php echo strtoupper($pAddress); ?><br>
+                        <?php echo strtoupper($policeNumber); ?>
+                    </b>
+                </div>
+
+            </div>
+
+
         </div>
 
+    </body>
 
-    </div>
-
-</body>
-
-</html>
+    </html>
 <?php endforeach; ?>

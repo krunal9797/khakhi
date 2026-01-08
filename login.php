@@ -111,69 +111,96 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // Uncomment below to send the email
             // Redirect based on user type
-            $ipAddress = $_SERVER['REMOTE_ADDR'];
-            addLogs( $row['id'],$row['pid'],$ipAddress);
-
+            $ipAddress = getUserIP();
+            $browser = getBrowser();
+            $os = getOS();
+            $userAgent = $_SERVER['HTTP_USER_AGENT'];
+            //            $ipAddress = $_SERVER['REMOTE_ADDR'];
+            addLogs(
+                $row['id'],
+                $row['pid'],
+                $ipAddress,
+                $browser,
+                $os,
+                $userAgent
+            );
+            //   addLogs($row['id'], $row['pid'], $ipAddress);
             if ($row['au'] == 1) {
-            echo '<script>
+                echo '<script>
             window.location.href = "dashboard.php";
             </script>';
             } else {
-            smtp_mailer($to, $subject, $html_body);
-            echo '<script>window.location.href = "main.php";</script>';
+                smtp_mailer($to, $subject, $html_body);
+                echo '<script>window.location.href = "main.php";</script>';
             }
-            exit();
-            } else {
+        } else {
             echo "<script>
             alert('Wrong password!');
             window.location.href = 'index.php';
             </script>";
             exit();
-            }
-            } else {
-            echo "<script>
+        }
+    } else {
+        echo "<script>
             alert('User does not exist!');
             window.location.href = 'index.php';
             </script>";
-            exit();
-            }
-            }
+        exit();
+    }
+}
 
-            // Email sending function
+// Email sending function
 
-            function addLogs($uid, $pid, $ipAddress) {
-            global $con;
+// function addLogs($uid, $pid, $ipAddress)
+// {
+//     global $con;
 
-            $timestamp = date('Y-m-d H:i:s');
+//     $timestamp = date('Y-m-d H:i:s');
 
-            $sql = "INSERT INTO logs (uid, pid, ip_address,in_out, time_stamp)
-            VALUES ('$uid', '$pid', '$ipAddress','in', '$timestamp')";
+//     $sql = "INSERT INTO logs (uid, pid, ip_address,in_out, time_stamp)
+//             VALUES ('$uid', '$pid', '$ipAddress','in', '$timestamp')";
 
-            mysqli_query($con, $sql) or die("Log insert failed: " . mysqli_error($con));
-            }
-            
-            
-            function smtp_mailer($to,$subject, $msg){  
-    $mail = new PHPMailer();  
-    $mail->IsSMTP();  
-    $mail->SMTPAuth = true;  
+//     mysqli_query($con, $sql) or die("Log insert failed: " . mysqli_error($con));
+// }
+
+function addLogs($uid, $pid, $ipAddress, $browser, $os, $userAgent)
+{
+    global $con;
+
+    $timestamp = date('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO logs 
+            (uid, pid, ip_address, browser, os, user_agent, in_out, time_stamp)
+            VALUES 
+            ('$uid', '$pid', '$ipAddress', '$browser', '$os', '$userAgent', 'in', '$timestamp')";
+
+    mysqli_query($con, $sql) or die("Log insert failed: " . mysqli_error($con));
+}
+
+
+
+function smtp_mailer($to, $subject, $msg)
+{
+    $mail = new PHPMailer();
+    $mail->IsSMTP();
+    $mail->SMTPAuth = true;
     $mail->SMTPSecure = 'ssl';   // SSL for port 465
-    $mail->Host = "mail.satyahakikat.in";  
+    $mail->Host = "mail.satyahakikat.in";
     $mail->Port = 465;          // Correct SMTP port
-    $mail->IsHTML(true); 
+    $mail->IsHTML(true);
     $mail->CharSet = 'UTF-8';
     //$mail->SMTPDebug = 2;  
 
     // Your email login
-    $mail->Username = "khakhi@satyahakikat.in";  
-    $mail->Password = "Krunal@7997";  
+    $mail->Username = "khakhi@satyahakikat.in";
+    $mail->Password = "Krunal@7997";
 
     // Sender email
-    $mail->SetFrom("khakhi@satyahakikat.in", "KHAKHI-CYBER-DATA");  
+    $mail->SetFrom("khakhi@satyahakikat.in", "KHAKHI-CYBER-DATA");
 
-    $mail->Subject = $subject;  
-    $mail->Body = $msg;  
-    $mail->AddAddress($to);  
+    $mail->Subject = $subject;
+    $mail->Body = $msg;
+    $mail->AddAddress($to);
 
     // SSL options  
     $mail->SMTPOptions = array(
@@ -184,12 +211,73 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         )
     );
 
-    if(!$mail->Send()){  
-        return $mail->ErrorInfo;  
-    }else{  
-        return true;  
-    }  
+    if (!$mail->Send()) {
+        return $mail->ErrorInfo;
+    } else {
+        return true;
+    }
 
-// return $mail->Send();
+    // return $mail->Send();
 }
+
+function getUserIP()
+{
+    if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+        return $_SERVER['HTTP_CLIENT_IP'];
+    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        return explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])[0];
+    } else {
+        return $_SERVER['REMOTE_ADDR'];
+    }
+}
+
+$ipAddress = getUserIP();
+
+function getBrowser()
+{
+    $ua = $_SERVER['HTTP_USER_AGENT'];
+
+    if (strpos($ua, 'Chrome') !== false)
+        return 'Chrome';
+    if (strpos($ua, 'Firefox') !== false)
+        return 'Firefox';
+    if (strpos($ua, 'Safari') !== false)
+        return 'Safari';
+    if (strpos($ua, 'Edge') !== false)
+        return 'Edge';
+    if (strpos($ua, 'Opera') !== false)
+        return 'Opera';
+
+    return 'Unknown';
+}
+
+$browser = getBrowser();
+
+
+function getOS()
+{
+    $ua = $_SERVER['HTTP_USER_AGENT'];
+
+    if (preg_match('/windows/i', $ua))
+        return 'Windows';
+    if (preg_match('/linux/i', $ua))
+        return 'Linux';
+    if (preg_match('/macintosh|mac os x/i', $ua))
+        return 'Mac';
+    if (preg_match('/android/i', $ua))
+        return 'Android';
+    if (preg_match('/iphone/i', $ua))
+        return 'iOS';
+
+    return 'Unknown OS';
+}
+
+$os = getOS();
+
+$deviceFingerprint = md5(
+    $_SERVER['HTTP_USER_AGENT'] .
+    $ipAddress
+);
+
+
 ?>

@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // ✅ Done
-    header("Location: kycform.php");
+    header("Location: kyc_form.php");
     exit();
 }
 ?>

@@ -94,6 +94,7 @@ $resultATF = mysqli_query($con, $ATFQuery);
                                         <th>Incident of Date Time</th>
                                         <th>Total Fraud Amount</th>
                                         <th>Total Lien Amount</th>
+                                        <th>Update</th>
                                         <th>Status</th>
                                     </tr>
                                     <tr>
@@ -104,6 +105,7 @@ $resultATF = mysqli_query($con, $ATFQuery);
                                         <th>ઘટનાની તારીખ અને સમય</th>
                                         <th>ઠગાઈની કુલ રકમ</th>
                                         <th>કુલ અટકેલી રકમ</th>
+                                        <th>અપડેટ</th>
                                         <th>સ્થિતિ</th>
                                     </tr>
 
@@ -129,6 +131,22 @@ $resultATF = mysqli_query($con, $ATFQuery);
 
                                                 <td><?= htmlspecialchars($row['total_fraud_amount']) ?></td>
                                                 <td><?= htmlspecialchars($row['total_lien_amount']) ?></td>
+
+                                                <td>
+                                                    <button type="button" class="btn btn-primary btn-sm editATF"
+                                                        data-bs-toggle="modal" data-bs-target="#updateATFModal"
+                                                        data-id="<?= $row['id'] ?>" data-reference_type="<?= $row['atf'] ?>"
+                                                        data-ack="<?= htmlspecialchars($row['acknowlegement']) ?>"
+                                                        data-name="<?= htmlspecialchars($row['complain_name']) ?>"
+                                                        data-mobile="<?= htmlspecialchars($row['mobile']) ?>"
+                                                        data-datetime="<?= $row['incident_date_time'] ?>"
+                                                        data-fraud="<?= $row['total_fraud_amount'] ?>"
+                                                        data-lien="<?= $row['total_lien_amount'] ?>"
+                                                        data-ipc="<?= htmlspecialchars($row['ipc'] ?? '') ?>">
+                                                        <i class="bi bi-pencil"></i> Update
+                                                    </button>
+
+                                                </td>
                                                 <td>
                                                     <button type="button" class="btn btn-sm btn-primary updateStatusLink"
                                                         data-id="<?= $row['id'] ?>"
@@ -173,24 +191,24 @@ $resultATF = mysqli_query($con, $ATFQuery);
                                         <label class="form-label d-block">Select Type:</label>
                                         <div class="form-check form-check-inline">
                                             <input class="form-check-input" type="radio" name="reference_type"
-                                                id="acknowledgementRadio" value="0" checked onchange="updateLabel()">
+                                                id="acknowledgementRadio" value="0" checked onchange="toggleIPC()">
                                             <label class="form-check-label"
                                                 for="acknowledgementRadio">Acknowledgement</label>
                                         </div>
                                         <div class="form-check form-check-inline">
                                             <input class="form-check-input" type="radio" name="reference_type"
-                                                id="ticketRadio" value="1" onchange="updateLabel()">
+                                                id="ticketRadio" value="1" onchange="toggleIPC()">
                                             <label class="form-check-label" for="ticketRadio">Ticket</label>
                                         </div>
                                         <div class="form-check form-check-inline">
                                             <input class="form-check-input" type="radio" name="reference_type"
-                                                id="firRadio" value="2" onchange="updateLabel()">
+                                                id="firRadio" value="2" onchange="toggleIPC()">
                                             <label class="form-check-label" for="firRadio">FIR</label>
                                         </div>
                                     </div>
 
                                     <!-- Reference Number Input -->
-                                    <div class="mb-3">
+                                    <div class="mb-3 mt-15">
                                         <label class="form-label">Acknowledgement Number/Fir No</label>
                                         <input class="form-control" type="number" name="ack_no"
                                             placeholder="Enter Number" required>
@@ -233,6 +251,17 @@ $resultATF = mysqli_query($con, $ATFQuery);
                                         <input class="form-control" type="text" name="total_lien_amount"
                                             placeholder="Enter Total Lien Amount" required>
                                     </div>
+
+                                    <div class="mb-3" id="ipcField" style="display:none;">
+                                        <label class="form-label">IPC</label>
+                                        <input class="form-control" type="text" name="ipc"
+                                            placeholder="Enter Section Like 318(4),66(D)">
+                                        <p>Example : BNS Section 318(4)</b> and <b>Section 66(B) of the Information
+                                                Technology Act, 2008</p>
+                                    </div>
+
+
+
                                 </div>
                             </div>
 
@@ -296,6 +325,105 @@ $resultATF = mysqli_query($con, $ATFQuery);
 
 
 
+        <div class="modal fade" id="updateATFModal" tabindex="-1">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Update Record</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <form method="POST" action="update_atf.php">
+                        <input type="hidden" name="id" id="u_id">
+
+                        <div class="modal-body">
+                            <div class="row">
+
+                                <!-- LEFT -->
+                                <div class="col-md-6">
+
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">Select Type</label>
+
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="reference_type" value="0"
+                                                id="u_ack" onchange="toggleIPCUpdate()">
+                                            <label class="form-check-label">Acknowledgement</label>
+                                        </div>
+
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="reference_type" value="1"
+                                                id="u_ticket" onchange="toggleIPCUpdate()">
+                                            <label class="form-check-label">Ticket</label>
+                                        </div>
+
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="reference_type" value="2"
+                                                id="u_fir" onchange="toggleIPCUpdate()">
+                                            <label class="form-check-label">FIR</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Acknowledgement/FIR No</label>
+                                        <input class="form-control" name="ack_no" id="u_ack_no" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Complainant Name</label>
+                                        <input class="form-control" name="complainant_name" id="u_name" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Mobile</label>
+                                        <input class="form-control" name="mobile" id="u_mobile" required>
+                                    </div>
+
+                                </div>
+
+                                <!-- RIGHT -->
+                                <div class="col-md-6">
+
+                                    <div class="mb-3">
+                                        <label>Incident Date & Time</label>
+                                        <input type="datetime-local" class="form-control" name="incident_date_time"
+                                            id="u_datetime" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Total Fraud Amount</label>
+                                        <input class="form-control" name="total_fraud_amount" id="u_fraud" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label>Total Lien Amount</label>
+                                        <input class="form-control" name="total_lien_amount" id="u_lien" required>
+                                    </div>
+
+                                    <div class="mb-3" id="u_ipcField" style="display:none;">
+                                        <label>IPC</label>
+                                        <input class="form-control" name="ipc" id="u_ipc">
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button class="btn btn-primary">Update</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
 
 
     </main>
@@ -316,6 +444,22 @@ $resultATF = mysqli_query($con, $ATFQuery);
         $("#sampleTable").DataTable();
     </script>
 
+    <script>
+        function toggleIPC() {
+            const firRadio = document.getElementById('firRadio');
+            const ipcField = document.getElementById('ipcField');
+
+            if (firRadio.checked) {
+                ipcField.style.display = 'block';
+            } else {
+                ipcField.style.display = 'none';
+            }
+        }
+
+        // Call once on page load
+        document.addEventListener("DOMContentLoaded", toggleIPC);
+    </script>
+
 
     <script>
         document.querySelectorAll('.updateStatusLink').forEach(function (link) {
@@ -330,6 +474,35 @@ $resultATF = mysqli_query($con, $ATFQuery);
             });
         });
     </script>
+
+    <script>
+        document.querySelectorAll('.editATF').forEach(btn => {
+            btn.addEventListener('click', function () {
+
+                document.getElementById('u_id').value = this.dataset.id;
+                document.getElementById('u_ack_no').value = this.dataset.ack;
+                document.getElementById('u_name').value = this.dataset.name;
+                document.getElementById('u_mobile').value = this.dataset.mobile;
+                document.getElementById('u_datetime').value = this.dataset.datetime;
+                document.getElementById('u_fraud').value = this.dataset.fraud;
+                document.getElementById('u_lien').value = this.dataset.lien;
+                document.getElementById('u_ipc').value = this.dataset.ipc;
+
+                // Set radio
+                if (this.dataset.reference_type == 0) document.getElementById('u_ack').checked = true;
+                if (this.dataset.reference_type == 1) document.getElementById('u_ticket').checked = true;
+                if (this.dataset.reference_type == 2) document.getElementById('u_fir').checked = true;
+
+                toggleIPCUpdate();
+            });
+        });
+
+        function toggleIPCUpdate() {
+            document.getElementById('u_ipcField').style.display =
+                document.getElementById('u_fir').checked ? 'block' : 'none';
+        }
+    </script>
+
 
 
 </body>

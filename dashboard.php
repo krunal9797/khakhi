@@ -40,8 +40,43 @@ $user = $_SESSION['user'];
     <aside class="app-sidebar">
 
         <?php include "./common/name.php" ?>
-        
-        <?php include "sidebar.php"?>
+
+
+        <ul class="app-menu">
+
+            <li><a class="app-menu__item active" href="dashboard.php"><i
+                        class="app-menu__icon bi bi-speedometer"></i><span class="app-menu__label">Dashboard</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="sp_office.php"><i class="app-menu__icon bi bi-people"></i><span
+                        class="app-menu__label">Sp Office</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="users.php"><i class="app-menu__icon bi bi-people"></i><span
+                        class="app-menu__label">Users</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="police_station.php"><i class="app-menu__icon bi bi-pin-map"></i><span
+                        class="app-menu__label">Police Station</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="police.php"><i class="app-menu__icon bi bi-person-badge"></i><span
+                        class="app-menu__label">Police</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="notice.php"><i class="app-menu__icon bi bi-files"></i><span
+                        class="app-menu__label">Notice</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="subject.php"><i class="app-menu__icon bi bi-files-alt"></i><span
+                        class="app-menu__label">Subject</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="bank.php"><i class="app-menu__icon bi bi-bank"></i><span
+                        class="app-menu__label">Bank</span></a>
+            </li>
+
+        </ul>
 
     </aside>
     <main class="app-content">
@@ -62,11 +97,11 @@ $user = $_SESSION['user'];
                         <p>
                             <b>
                                 <?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM spoffice";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
+                                // Assuming $conn is your MySQLi connection
+                                $sql = "SELECT COUNT(*) AS total_users FROM spoffice";
+                                $result = mysqli_query($con, $sql);
+                                $row = mysqli_fetch_assoc($result);
+                                echo "Total : " . $row['total_users'];
                                 ?>
                             </b>
                         </p>
@@ -79,11 +114,11 @@ $user = $_SESSION['user'];
                         <h4>Police Station</h4>
                         <p><b>
                                 <?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM policestation";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
+                                // Assuming $conn is your MySQLi connection
+                                $sql = "SELECT COUNT(*) AS total_users FROM policestation";
+                                $result = mysqli_query($con, $sql);
+                                $row = mysqli_fetch_assoc($result);
+                                echo "Total : " . $row['total_users'];
                                 ?>
                             </b></p>
                     </div>
@@ -95,11 +130,11 @@ $user = $_SESSION['user'];
                         <h4>Users</h4>
                         <p><b>
                                 <?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM users";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
+                                // Assuming $conn is your MySQLi connection
+                                $sql = "SELECT COUNT(*) AS total_users FROM users";
+                                $result = mysqli_query($con, $sql);
+                                $row = mysqli_fetch_assoc($result);
+                                echo "Total : " . $row['total_users'];
                                 ?>
                             </b></p>
                     </div>
@@ -110,12 +145,12 @@ $user = $_SESSION['user'];
                     <div class="info">
                         <h4>Police</h4>
                         <p><b><?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM police";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
-                                ?></b></p>
+                        // Assuming $conn is your MySQLi connection
+                        $sql = "SELECT COUNT(*) AS total_users FROM police";
+                        $result = mysqli_query($con, $sql);
+                        $row = mysqli_fetch_assoc($result);
+                        echo "Total : " . $row['total_users'];
+                        ?></b></p>
                     </div>
                 </div>
             </div>
@@ -129,11 +164,11 @@ $user = $_SESSION['user'];
                         <p>
                             <b>
                                 <?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM notice";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
+                                // Assuming $conn is your MySQLi connection
+                                $sql = "SELECT COUNT(*) AS total_users FROM notice";
+                                $result = mysqli_query($con, $sql);
+                                $row = mysqli_fetch_assoc($result);
+                                echo "Total : " . $row['total_users'];
                                 ?>
                             </b>
                         </p>
@@ -146,11 +181,11 @@ $user = $_SESSION['user'];
                         <h4>Subject</h4>
                         <p><b>
                                 <?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM subject";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
+                                // Assuming $conn is your MySQLi connection
+                                $sql = "SELECT COUNT(*) AS total_users FROM subject";
+                                $result = mysqli_query($con, $sql);
+                                $row = mysqli_fetch_assoc($result);
+                                echo "Total : " . $row['total_users'];
                                 ?>
                             </b></p>
                     </div>
@@ -162,11 +197,11 @@ $user = $_SESSION['user'];
                         <h4>Bank</h4>
                         <p><b>
                                 <?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM bank";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
+                                // Assuming $conn is your MySQLi connection
+                                $sql = "SELECT COUNT(*) AS total_users FROM bank";
+                                $result = mysqli_query($con, $sql);
+                                $row = mysqli_fetch_assoc($result);
+                                echo "Total : " . $row['total_users'];
                                 ?>
                             </b></p>
                     </div>
@@ -177,12 +212,12 @@ $user = $_SESSION['user'];
                     <div class="info">
                         <h4>Logs</h4>
                         <p><b><?php
-                                    // Assuming $conn is your MySQLi connection
-                                    $sql = "SELECT COUNT(*) AS total_users FROM logs";
-                                    $result = mysqli_query($con, $sql);
-                                    $row = mysqli_fetch_assoc($result);
-                                    echo "Total : " . $row['total_users'];
-                                ?></b></p>
+                        // Assuming $conn is your MySQLi connection
+                        $sql = "SELECT COUNT(*) AS total_users FROM logs";
+                        $result = mysqli_query($con, $sql);
+                        $row = mysqli_fetch_assoc($result);
+                        echo "Total : " . $row['total_users'];
+                        ?></b></p>
                     </div>
                 </div>
             </div>
@@ -214,78 +249,7 @@ $user = $_SESSION['user'];
     <script src="js/main.js"></script>
     <!-- Page specific javascripts-->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
-    <script type="text/javascript">
-    const salesData = {
-        xAxis: {
-            type: 'category',
-            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-        },
-        yAxis: {
-            type: 'value',
-            axisLabel: {
-                formatter: '${value}'
-            }
-        },
-        series: [{
-            data: [150, 230, 224, 218, 135, 147, 260],
-            type: 'line',
-            smooth: true
-        }],
-        tooltip: {
-            trigger: 'axis',
-            formatter: "<b>{b0}:</b> ${c0}"
-        }
-    }
 
-    const supportRequests = {
-        tooltip: {
-            trigger: 'item'
-        },
-        legend: {
-            orient: 'vertical',
-            left: 'left'
-        },
-        series: [{
-            name: 'Support Requests',
-            type: 'pie',
-            radius: '50%',
-            data: [{
-                    value: 300,
-                    name: 'In Progress'
-                },
-                {
-                    value: 50,
-                    name: 'Delayed'
-                },
-                {
-                    value: 100,
-                    name: 'Complete'
-                }
-            ],
-            emphasis: {
-                itemStyle: {
-                    shadowBlur: 10,
-                    shadowOffsetX: 0,
-                    shadowColor: 'rgba(0, 0, 0, 0.5)'
-                }
-            }
-        }]
-    };
-
-    const salesChartElement = document.getElementById('salesChart');
-    const salesChart = echarts.init(salesChartElement, null, {
-        renderer: 'svg'
-    });
-    salesChart.setOption(salesData);
-    new ResizeObserver(() => salesChart.resize()).observe(salesChartElement);
-
-    const supportChartElement = document.getElementById("supportRequestChart")
-    const supportChart = echarts.init(supportChartElement, null, {
-        renderer: 'svg'
-    });
-    supportChart.setOption(supportRequests);
-    new ResizeObserver(() => supportChart.resize()).observe(supportChartElement);
-    </script>
     <!-- Google analytics script-->
 
 </body>

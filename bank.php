@@ -50,7 +50,41 @@ $result = mysqli_query($con, $usersQuery);
 
         <?php include "./common/name.php" ?>
 
-        <?php include 'sidebar.php'; ?>
+        <ul class="app-menu">
+
+            <li><a class="app-menu__item active" href="dashboard.php"><i
+                        class="app-menu__icon bi bi-speedometer"></i><span class="app-menu__label">Dashboard</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="sp_office.php"><i class="app-menu__icon bi bi-people"></i><span
+                        class="app-menu__label">Sp Office</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="users.php"><i class="app-menu__icon bi bi-people"></i><span
+                        class="app-menu__label">Users</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="police_station.php"><i class="app-menu__icon bi bi-pin-map"></i><span
+                        class="app-menu__label">Police Station</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="police.php"><i class="app-menu__icon bi bi-person-badge"></i><span
+                        class="app-menu__label">Police</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="notice.php"><i class="app-menu__icon bi bi-files"></i><span
+                        class="app-menu__label">Notice</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="subject.php"><i class="app-menu__icon bi bi-files-alt"></i><span
+                        class="app-menu__label">Subject</span></a>
+            </li>
+
+            <li><a class="app-menu__item" href="bank.php"><i class="app-menu__icon bi bi-bank"></i><span
+                        class="app-menu__label">Bank</span></a>
+            </li>
+
+        </ul>
 
     </aside>
     <main class="app-content">

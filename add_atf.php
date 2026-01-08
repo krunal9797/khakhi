@@ -18,8 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $incidentDateTime = $_POST['incident_date_time'] ?? '';
     $totalFraudAmount = $_POST['total_fraud_amount'] ?? '';
     $totalLienAmount = $_POST['total_lien_amount'] ?? '';
+    $IPC = $_POST['ipc'] ?? '';
     $status = $_POST['status'] ?? 'Pending';
     $pid = $user['pid'];
+
 
     // Check if acknowledgment number already exists and get police station info
     $checkQuery = "
@@ -50,9 +52,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Insert new record
     $insertQuery = "
         INSERT INTO cyber_police 
-        (acknowlegement, complain_name, mobile, incident_date_time, total_fraud_amount, total_lien_amount, atf, pid, status)
+        (acknowlegement, complain_name, mobile, incident_date_time, total_fraud_amount, total_lien_amount, atf, pid, status,ipc)
         VALUES
-        ('$ackNo', '$complainantName', '$mobile', '$incidentDateTime', '$totalFraudAmount', '$totalLienAmount', '$reference_type', '$pid', '$status')
+        ('$ackNo', '$complainantName', '$mobile', '$incidentDateTime', '$totalFraudAmount', '$totalLienAmount', '$reference_type', '$pid', '$status','$IPC')
     ";
 
     if (mysqli_query($con, $insertQuery)) {

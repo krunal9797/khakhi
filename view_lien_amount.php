@@ -5,7 +5,8 @@ header('Content-Type: text/html; charset=UTF-8');
 <?php
 include "config.php";
 
-$currentDate = date("d/m/Y");
+$currentDate = "__/" . date("m/Y");
+//$currentDate = date("d/m/Y");
 $kycid = $_POST['kycid'] ?? '';
 $print = $_POST['print'] ?? '';
 
@@ -154,6 +155,9 @@ if (!empty($kycid)) {
 
             <head>
                 <meta charset="UTF-8">
+                <meta http-equiv="X-UA-Compatible" content="IE=edge">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <link rel="icon" href="images/favicon.ico" sizes="32x32" type="image/x-icon">
                 <title>BANK-LIEN AMOUNT</title>
                 <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
                 <link rel="stylesheet" href="css/styles.css"> <!-- External CSS file -->
@@ -207,31 +211,31 @@ if (!empty($kycid)) {
                     </div>
 
 
-                 <center style="margin-top: 5px;">
-    <table>
-        <tr>
-            <td style="font-size: 14px; font-weight: bold;">
-                Subject: <?php echo $subjectName; ?>
-            </td>
-        </tr>
-        <tr>
-            <td style="font-size: 14px; font-weight: bold;">
-                Reference:
-                <?php
-                $typeLabel = '';
-                if ($type == 0) {
-                    $typeLabel = 'Acknowledgement No';
-                } elseif ($type == 1) {
-                    $typeLabel = 'Ticket No';
-                } elseif ($type == 2) {
-                    $typeLabel = 'FIR No';
-                }
-                ?>
-                <?php echo $typeLabel; ?>. <?php echo $acknowledgement_no; ?>
-            </td>
-        </tr>
-    </table>
-</center>
+                    <center style="margin-top: 5px;">
+                        <table>
+                            <tr>
+                                <td style="font-size: 14px; font-weight: bold;">
+                                    Subject: <?php echo $subjectName; ?>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-size: 14px; font-weight: bold;">
+                                    Reference:
+                                    <?php
+                                    $typeLabel = '';
+                                    if ($type == 0) {
+                                        $typeLabel = 'Acknowledgement No';
+                                    } elseif ($type == 1) {
+                                        $typeLabel = 'Ticket No';
+                                    } elseif ($type == 2) {
+                                        $typeLabel = 'FIR No';
+                                    }
+                                    ?>
+                                    <?php echo $typeLabel; ?>. <?php echo $acknowledgement_no; ?>
+                                </td>
+                            </tr>
+                        </table>
+                    </center>
 
 
                     <div class="letter-body">
@@ -259,9 +263,9 @@ if (!empty($kycid)) {
                             your bank. You are
                             requested to inform the Account holder that if he/she has any issues or objections, they can raise
                             concerns with us within <b>3 (three) days</b>. We request you to provide the <b>Suspect bank account
-                            Statement,
-                            containing
-                            details, and confirmation of freeze/lien/put on hold amount </b> as soon as possible (in the below
+                                Statement,
+                                containing
+                                details, and confirmation of freeze/lien/put on hold amount </b> as soon as possible (in the below
                             format).
                         </p>
                     </div>
@@ -316,12 +320,12 @@ if (!empty($kycid)) {
                         </p>
                         <ol>
                             <b>
-                            <li>Provide a soft copy of the customer’s KYC documents.</li>
-                            <li>Submit a complete transaction statement from the account opening date to
-                                <?php echo $currentDate; ?>.
-                            </li>
-                            <li>Share the registered contact number of the account holder and the email address of the home branch.
-                            </li>
+                                <li>Provide a soft copy of the customer’s KYC documents.</li>
+                                <li>Submit a complete transaction statement from the account opening date to Till Date.
+                                </li>
+                                <li>Share the registered contact number of the account holder and the email address of the home
+                                    branch.
+                                </li>
                             </b>
                         </ol>
                         <p style="margin-top:-10px">
@@ -344,7 +348,7 @@ if (!empty($kycid)) {
                                 (<?php echo strtoupper($policeName); ?>)<br>
                                 <?php echo strtoupper($policeDesignation); ?><br>
                                 <?php echo strtoupper($policeStationName); ?><br>
-                                                                <?php echo strtoupper($policeNumber); ?><br>
+                                <?php echo strtoupper($policeNumber); ?><br>
                                 <!--
                     $p_address
                     $policeNumber

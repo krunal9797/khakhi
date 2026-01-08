@@ -5,13 +5,16 @@ header('Content-Type: text/html; charset=UTF-8');
 <?php
 include "config.php";
 
-$currentDate = date("d/m/Y");
+$currentDate = "__/" . date("m/Y");
+//$blankDate = "__/" . date("m/Y");
+
 $kycid = $_POST['kycid'] ?? '';
 $print = $_POST['print'] ?? '';
 $acknowledgement_no = "";
 $type = "";
 $complainantName = "";
 $policestationId = "";
+
 
 if (!empty($kycid)) {
 
@@ -62,6 +65,7 @@ if (!empty($kycid)) {
             $atf = $cpRow['atf'];
             $status = $cpRow['status'];
             $time_stamp = $cpRow['time_stamp'];
+            $IPC = $cpRow['ipc'];
         } else {
             echo "No cyber_police record found for this KYC.";
             exit;
@@ -148,7 +152,10 @@ if (!empty($kycid)) {
             <html>
 
             <head>
-                <meta charset="UTF-8">
+                <meta charset="utf-8">
+                <meta http-equiv="X-UA-Compatible" content="IE=edge">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <link rel="icon" href="images/favicon.ico" sizes="32x32" type="image/x-icon">
                 <title>BANK-KYC</title>
                 <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
                 <link rel="stylesheet" href="css/styles.css"> <!-- External CSS file -->
@@ -162,12 +169,12 @@ if (!empty($kycid)) {
                     <div class="header-container">
                         <img src="images/gujarat.png" class="logo-left" alt="Police Logo">
                         <center>
-                        <div class="header-text">
-                            <h2><?php echo $policeStationName ?></h2>
-                            <p><?php echo htmlspecialchars($pAddress); ?></p>
-                            <p>Tel. no. <?php echo $pLandLine ?></p>
-                            <p class="email">E-mail ID: <?php echo $pEmail; ?></p>
-                        </div>
+                            <div class="header-text">
+                                <h2><?php echo $policeStationName ?></h2>
+                                <p><?php echo htmlspecialchars($pAddress); ?></p>
+                                <p>Tel. no. <?php echo $pLandLine ?></p>
+                                <p class="email">E-mail ID: <?php echo $pEmail; ?></p>
+                            </div>
                         </center>
                         <img src="images/azadi.png" class="logo-right" alt="Azadi Ka Amrit Mahotsav">
                     </div>
@@ -181,7 +188,7 @@ if (!empty($kycid)) {
                     <div class="outward-details">
                         <div class="outward-box">
                             <b>
-                                Outward number _________/2025,<br>
+                                Outward number _________/2026,<br>
                                 Date-<?php echo $currentDate; ?>
                             </b>
                         </div>
@@ -202,7 +209,9 @@ if (!empty($kycid)) {
 
 
                     <div class="letter-body">
-                        <b><p>Dear Sir/Madam,</p></b>
+                        <b>
+                            <p>Dear Sir/Madam,</p>
+                        </b>
                         <p>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 
@@ -228,12 +237,22 @@ if (!empty($kycid)) {
                             complainant <b><?php echo $complainantName; ?></b>. The complaint involves a
                             <b>fraudulent financial scam</b>, where the accused are engaged in
                             <b>money
-                            fraud, fake transactions, and deceptive financial activities.</b><br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            As per our investigation, the fraudsters have committed offenses <b>under BNS 2023, Section 318(4)
-                            and Section 66(D) of the Information Technology Act, 2008.</b> In connection with this case, I formally
-                            request you to provide detailed information on the account(s) involved in these fraudulent
-                            transactions.
+                                fraud, fake transactions, and deceptive financial activities.</b>
+                            <?php if ($atf == 2 && !empty($IPC)) { ?>
+                            <p>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                As per our investigation, the fraudsters have committed offenses
+                                <b><?php echo htmlspecialchars($IPC); ?></b>,In connection with this case, I formally request
+                                you to provide detailed information on the account(s) involved in these fraudulent transactions.
+
+                            </p>
+                        <?php } else { ?>
+                            <p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+                                As per our investigation, I formally request you to provide detailed information regarding the
+                                account(s) involved in the fraudulent transactions related to this case. </p>
+                        <?php } ?>
+
                         </p>
                     </div>
 
@@ -263,26 +282,22 @@ if (!empty($kycid)) {
                     <div class="instruction-block">
                         Hence, as powers given in<b> BNSS 2023, Section 94</b> you are instructed that:
                         <ol><b>
-                            <li>To mandatorily provide beneficiary details of above-mentioned Account.</li>
-                            <li>Copy (soft copy) of above customer's KYC.</li>
-                            <li>Date of account opening.</li>
-                            <li>Complete transaction from accounts opened to <?php echo $currentDate ?> date.</li>
-                            <li>Contact Number of account Holder.</li>
-                            <li>Detail of Home branch.</li>
-                            <li>IP Address of transaction.</li>
+                                <li>Account Opening Form (AOF) and complete KYC details of the above-mentioned account.</li>
+                                <li>Complete bank statement of the account from the date of opening till date.</li>
+                                <li>Registered contact number and email ID of the account holder.</li>
+                                <li>IP data records and device details related to transactions of the above-mentioned account.</li>
                             </b>
                         </ol>
                         <p>
-                            So, you are hereby requested to provide beneficiary details of above-mentioned transaction at the
-                            earliest.<br>
-                            <b>Thanking You</b>
+                            So,You are hereby requested to provide the requested details at the earliest.
+                            The information may kindly be shared through the official email at
+                            <b><?php echo $pEmail; ?></b>.
                         </p>
+
+                        <p><b>Thanking You.</b></p>
                     </div>
 
-
-                        
-                        
-                         <div class="signature-container">
+                    <div class="signature-container">
                         <div class="signature-block">
                             <b>
                                 (<?php echo strtoupper($policeName); ?>)<br>

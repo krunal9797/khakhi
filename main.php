@@ -399,7 +399,7 @@ $pid = $user['pid'];
         function openPage(type) {
 
             if (type === 'kyc') {
-                window.location.href = 'kycform.php'; // Change to your actual KYC page
+                window.location.href = 'kyc_form.php'; // Change to your actual KYC page
             } else if (type === 'lien') {
                 window.location.href = 'lien_amount.php'; // Change to your actual Lien page
             } else if (type === 'comply') {

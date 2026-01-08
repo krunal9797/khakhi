@@ -35,19 +35,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $bankName = $bank['bank_name'];
             $accountNumber = $bank['account_number'];
             $ifscCode = $bank['ifsc_code'];
-            $accountHolder = $bank['account_holder'];
+            //$accountHolder = $bank['account_holder'];
             $transactionId = $bank['transaction_id'];
-            
-            
-$queryBank = "INSERT INTO bank_accounts 
+            $accountHolder = '';
+
+
+            $queryBank = "INSERT INTO bank_accounts 
     (kyc_id, bank_id, bank_name, account_number, ifsc_code, account_holder, transaction_id, hold_amount, remarks) VALUES 
     ('$kycId', '$bankId', '$bankName', '$accountNumber', '$ifscCode', '$accountHolder', '$transactionId', '0', '')";
-    mysqli_query($con, $queryBank);
+            mysqli_query($con, $queryBank);
 
         }
     }
 
-    echo '<script>window.location.href = "kycform.php";</script>';
+    echo '<script>window.location.href = "kyc_form.php";</script>';
     exit();
 }
 ?>
